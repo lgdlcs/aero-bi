@@ -457,7 +457,6 @@ body {
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(232, 101, 10, 0.35);
 }
-.price-card.featured .price-badge { left: auto; right: 24px; }
 .xl-tag {
   display: inline-block;
   margin-top: 10px;
