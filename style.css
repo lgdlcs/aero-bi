@@ -446,11 +446,17 @@ body {
   padding: 5px 16px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px;
   box-shadow: 0 4px 12px rgba(232, 101, 10, 0.3);
 }
-.section-sub-highlight {
-  font-weight: 600;
-  color: var(--primary-light);
-  font-size: 1.1rem;
+.section-cloud .section-sub-highlight {
+  display: inline-block;
+  background: var(--primary-gradient);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 12px 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(232, 101, 10, 0.35);
 }
+.price-card.featured .price-badge { left: auto; right: 24px; }
 .xl-overlay {
   position: absolute;
   top: 0;
