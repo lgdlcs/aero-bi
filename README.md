@@ -26,6 +26,17 @@ style.css     → Styles complets, palette sky/clouds
 script.js     → Nav, tabs, parallax curseur parapentes
 ```
 
+## Regenerate PDFs
+
+```bash
+python -P pdfs/build_pdfs.py
+```
+
+Generates 6 PDFs (French + English versions):
+- `bon-cadeau.pdf` / `bon-cadeau-en.pdf`
+- `inscription-stage.pdf` / `inscription-stage-en.pdf`
+- `inscription-speedriding.pdf` / `inscription-speedriding-en.pdf`
+
 ## Aperçu
 
 - 🪂 Vols biplace de 100€ à 145€

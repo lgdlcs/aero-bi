@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.3;
+  padding: 25px 35px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+.logo {
+  width: 85px;
+}
+.address {
+  text-align: right;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+.address-name {
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+.address-pill {
+  display: inline-block;
+  background-color: #ff8c00;
+  color: white;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 8pt;
+  margin-top: 3px;
+}
+.panel {
+  border: 2px solid #333;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.panel-header {
+  background-color: #4a4a4a;
+  color: white;
+  padding: 6px 12px;
+  font-weight: bold;
+  font-size: 10pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.panel-header-orange {
+  color: #ff8c00;
+  font-weight: normal;
+  font-size: 9pt;
+}
+.panel-body {
+  padding: 10px 12px;
+  font-size: 9pt;
+  line-height: 1.5;
+}
+.checkbox {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid #333;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.form-line {
+  margin-bottom: 6px;
+}
+.form-label {
+  font-weight: bold;
+  display: inline-block;
+  min-width: 140px;
+}
+.form-field {
+  border: none;
+  border-bottom: 1px solid #333;
+  display: inline-block;
+  width: 300px;
+}
+.two-columns {
+  display: flex;
+  gap: 15px;
+  margin-top: 12px;
+}
+.column {
+  flex: 1;
+}
+.column-panel {
+  border: 2px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.column-header {
+  background-color: #ff8c00;
+  color: white;
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 9pt;
+  border-radius: 6px 6px 0 0;
+}
+.column-subtitle {
+  font-size: 7pt;
+  font-weight: normal;
+  margin-top: 2px;
+}
+.column-body {
+  padding: 8px 10px;
+}
+.price-line {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 4px;
+  font-size: 9pt;
+}
+.price-checkbox {
+  margin-right: 5px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.price-label {
+  flex: 1;
+  margin-right: 5px;
+}
+.price-dots-price {
+  white-space: nowrap;
+  font-size: 8.5pt;
+}
+.price-quantity {
+  font-size: 7pt;
+  font-style: italic;
+  color: #666;
+  margin-left: 18px;
+  margin-top: -2px;
+  margin-bottom: 2px;
+}
+.xl-banner {
+  background-color: #222;
+  border: 3px solid #ff8c00;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  margin: 10px 0;
+  border-radius: 4px;
+}
+.xl-banner-big {
+  font-size: 12pt;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+.xl-banner-small {
+  font-size: 9pt;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.total-line {
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 10pt;
+  text-align: right;
+  padding-right: 5px;
+}
+.footnote {
+  font-size: 7pt;
+  margin-top: 6px;
+  line-height: 1.2;
+  font-style: italic;
+}
+.speedriding-group {
+  margin-bottom: 6px;
+}
+.speedriding-sessions {
+  font-weight: bold;
+  margin-bottom: 2px;
+  font-size: 9pt;
+}
+.speedriding-option {
+  display: flex;
+  align-items: flex-start;
+  margin-left: 18px;
+  margin-bottom: 2px;
+  font-size: 8.5pt;
+}
+.beneficiary-note {
+  color: #ff8c00;
+  font-size: 8pt;
+  margin-left: 5px;
+  font-weight: normal;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <img src="{{logo_uri}}" class="logo" alt="">
+  <div class="address">
+    <div class="address-name">Pascal Leclerc</div>
+    64 chemin des plaines<br>
+    Les Meuniers<br>
+    74430 Seytroux<br>
+    <span class="address-pill">www.aero-bi.com</span>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    {{reservation_title}}
+    <span class="panel-header-orange">{{send_to_email}}</span>
+  </div>
+  <div class="panel-body">
+    {{instructions_text}}<br><br>
+    <label class="checkbox"></label>{{email_delivery_option}}<br>
+    <div style="margin-left: 20px; margin-top: 4px; font-size: 8pt;">
+      {{email_label}} <span style="border-bottom: 1px solid #333; display: inline-block; width: 280px;"></span>
+    </div>
+    <br>
+    <label class="checkbox"></label>{{post_delivery_option}}<br>
+    <div style="margin-left: 20px; margin-top: 6px;">
+      <div class="form-line">
+        <span class="form-label">{{name_label}}</span>
+        <span class="form-field"></span>
+      </div>
+      <div class="form-line">
+        <span class="form-label">{{address_label}}</span>
+        <span class="form-field"></span>
+      </div>
+      <div class="form-line">
+        <span class="form-label">{{postal_code_label}}</span>
+        <span class="form-field" style="width: 100px;"></span>
+      </div>
+      <div class="form-line">
+        <span class="form-label">{{city_label}}</span>
+        <span class="form-field"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    {{beneficiary_title}}
+    <span class="beneficiary-note">{{beneficiary_note}}</span>
+  </div>
+  <div class="panel-body">
+    <span class="form-label" style="min-width: 120px;">{{name_label}}</span>
+    <span class="form-field" style="width: 180px;"></span>
+    <span style="margin: 0 10px;">/</span>
+    <span class="form-field" style="width: 180px;"></span>
+  </div>
+</div>
+
+<div class="two-columns">
+  <div class="column">
+    <div class="column-panel">
+      <div class="column-header">
+        {{tandem_title}}
+        <div class="column-subtitle">{{check_boxes_text}}</div>
+      </div>
+      <div class="column-body">
+        <div class="xl-banner">
+          <div class="xl-banner-big">{{xl_line1}}</div>
+          <div class="xl-banner-small">{{xl_line2}}</div>
+        </div>
+        {{#tandem_prices}}
+        <div class="price-line">
+          <label class="checkbox price-checkbox"></label>
+          <span class="price-label">{{label}}</span>
+          <span class="price-dots-price">.........  x {{price}} €</span>
+        </div>
+        <div class="price-quantity">{{quantity_label}}</div>
+        {{/tandem_prices}}
+        <div class="total-line">{{total_label}} ................... €</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="column">
+    <div class="column-panel">
+      <div class="column-header">
+        {{speedriding_title}}
+        <div class="column-subtitle">{{check_boxes_text}}</div>
+      </div>
+      <div class="column-body">
+        {{#speedriding_prices}}
+        <div class="speedriding-group">
+          <div style="display: flex; align-items: flex-start;">
+            <label class="checkbox" style="margin-right: 5px; margin-top: 2px;"></label>
+            <div style="flex: 1;">
+              <div class="speedriding-sessions">{{sessions}}</div>
+              <div class="speedriding-option">
+                <span style="flex: 1;">{{group_label}}</span>
+                <span class="price-dots-price">.........  x {{group_price}} €</span>
+              </div>
+              <div class="price-quantity" style="margin-left: 0;">{{quantity_label}}</div>
+              <div class="speedriding-option">
+                <span style="flex: 1;">{{individual_label}}</span>
+                <span class="price-dots-price">.........  x {{individual_price}} €</span>
+              </div>
+              <div class="price-quantity" style="margin-left: 0;">{{quantity_label}}</div>
+            </div>
+          </div>
+        </div>
+        {{/speedriding_prices}}
+        <div class="footnote">{{footnote_text}}</div>
+        <div class="total-line">{{total_label}} ................... €</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

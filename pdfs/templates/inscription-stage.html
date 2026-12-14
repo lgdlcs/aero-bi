@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+  padding: 35px 45px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #ccc;
+}
+.logo {
+  width: 85px;
+}
+.address {
+  text-align: right;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+.address-name {
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+.address-pill {
+  display: inline-block;
+  background-color: #ff8c00;
+  color: white;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 8pt;
+  margin-top: 3px;
+}
+h1 {
+  font-size: 13pt;
+  font-weight: bold;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 8px;
+}
+.subtitle {
+  color: #ff8c00;
+  font-size: 11pt;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+.form-row {
+  display: flex;
+  margin-bottom: 10px;
+  font-size: 10pt;
+}
+.form-label {
+  font-weight: bold;
+  width: 160px;
+  flex-shrink: 0;
+}
+.form-field {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid #333;
+  min-width: 200px;
+}
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+}
+.checkbox {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #333;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.info-box {
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 25px;
+  font-size: 9pt;
+  line-height: 1.6;
+}
+.info-box p {
+  margin-bottom: 10px;
+}
+.signature-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 10pt;
+}
+.signature-field {
+  border-bottom: 1px solid #333;
+  width: 180px;
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <img src="{{logo_uri}}" class="logo" alt="">
+  <div class="address">
+    <div class="address-name">Pascal Leclerc</div>
+    64 chemin des plaines<br>
+    Les Meuniers<br>
+    74430 Seytroux<br>
+    <span class="address-pill">www.aero-bi.com</span>
+  </div>
+</div>
+
+<h1>{{title}}</h1>
+<div class="subtitle">{{subtitle}}</div>
+
+<div class="form-row">
+  <span class="form-label">{{name_label}}</span>
+  <span class="form-field"></span>
+</div>
+<div class="form-row">
+  <span class="form-label">{{firstname_label}}</span>
+  <span class="form-field"></span>
+</div>
+<div class="form-row">
+  <span class="form-label">{{gender_label}}</span>
+  <span style="margin-left: 20px;">
+    <label class="checkbox" style="display: inline-block; vertical-align: middle;"></label>
+    <span style="margin-right: 30px;">{{male_label}}</span>
+    <label class="checkbox" style="display: inline-block; vertical-align: middle;"></label>
+    <span>{{female_label}}</span>
+  </span>
+</div>
+<div class="form-row">
+  <span class="form-label">{{address_label}}</span>
+  <span class="form-field"></span>
+</div>
+<div class="form-row">
+  <span class="form-label">{{postal_code_label}}</span>
+  <span class="form-field"></span>
+</div>
+<div class="form-row">
+  <span class="form-label">{{city_label}}</span>
+  <span class="form-field"></span>
+</div>
+<div class="form-row">
+  <span class="form-label">{{email_label}}</span>
+  <span class="form-field"></span>
+</div>
+<div class="form-row">
+  <span class="form-label">{{phone_label}}</span>
+  <span class="form-field"></span>
+</div>
+<div class="form-row">
+  <span class="form-label">{{weight_label}}</span>
+  <span class="form-field"></span>
+</div>
+
+<div class="checkbox-row">
+  <span class="form-label">{{stage_label}}</span>
+  <label class="checkbox"></label>
+  <span style="margin-right: 50px;">{{paragliding_label}}</span>
+  <label class="checkbox"></label>
+  <span>{{minivoile_label}}</span>
+</div>
+
+<div class="form-row">
+  <span class="form-label">{{period_label}}</span>
+  <span>{{from_label}}</span>
+  <span class="form-field" style="max-width: 30px; margin: 0 3px;"></span>
+  <span>/</span>
+  <span class="form-field" style="max-width: 30px; margin: 0 3px;"></span>
+  <span>/</span>
+  <span class="form-field" style="max-width: 60px; margin: 0 10px 0 3px;"></span>
+  <span>{{to_label}}</span>
+  <span class="form-field" style="max-width: 30px; margin: 0 3px;"></span>
+  <span>/</span>
+  <span class="form-field" style="max-width: 30px; margin: 0 3px;"></span>
+  <span>/</span>
+  <span class="form-field" style="max-width: 60px; margin: 0 3px;"></span>
+</div>
+
+<div class="signature-row">
+  <span>
+    <span style="font-weight: bold;">{{date_label}}</span>
+    <span class="form-field" style="max-width: 30px; margin: 0 3px;"></span>
+    <span>/</span>
+    <span class="form-field" style="max-width: 30px; margin: 0 3px;"></span>
+    <span>/</span>
+    <span class="form-field" style="max-width: 60px; margin: 0 3px;"></span>
+  </span>
+  <span>
+    <span style="font-weight: bold;">{{signature_label}}</span>
+    <span class="signature-field"></span>
+  </span>
+</div>
+
+<div class="info-box">
+  <p><strong>{{form_instructions_title}}</strong></p>
+  <p>{{form_instructions}}</p>
+  <p>{{deposit_instructions}}</p>
+  <p style="margin-left: 15px;">
+    <label class="checkbox" style="display: inline-block; vertical-align: middle;"></label>
+    {{bank_transfer_option}}
+  </p>
+  <p style="margin-left: 15px;">
+    <label class="checkbox" style="display: inline-block; vertical-align: middle;"></label>
+    {{cheque_option}}
+  </p>
+</div>
+
+</body>
+</html>
