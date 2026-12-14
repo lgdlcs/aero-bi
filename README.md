@@ -30,6 +30,7 @@ script.js     → Nav, tabs, parallax curseur parapentes
 
 ```bash
 python -m pip install playwright
+python -m playwright install chromium
 python -P pdfs/build_pdfs.py
 ```
 

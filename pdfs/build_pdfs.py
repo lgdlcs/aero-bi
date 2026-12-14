@@ -176,7 +176,7 @@ def simple_render(template, context):
                     for item_key, item_value in item.items():
                         rendered_item = rendered_item.replace(f"{{{{{item_key}}}}}", str(item_value))
                     rendered_items.append(rendered_item)
-                result = list_pattern.sub("".join(rendered_items), result)
+                result = list_pattern.sub(lambda _: "".join(rendered_items), result)
         else:
             result = result.replace(f"{{{{{key}}}}}", str(value))
     return result

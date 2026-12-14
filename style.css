@@ -1079,7 +1079,7 @@ body {
 
 /* ============ PRICE CARD IMAGE ============ */
 .price-card-img {
-  width: 100%; height: 140px; overflow: hidden; border-radius: 10px 10px 0 0;
+  position: relative; width: 100%; height: 140px; overflow: hidden; border-radius: 10px 10px 0 0;
   margin: -20px -20px 16px -20px; width: calc(100% + 40px);
 }
 .price-card-img img {
