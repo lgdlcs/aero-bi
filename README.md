@@ -28,7 +28,7 @@ script.js     → Nav, tabs, parallax curseur parapentes
 
 ## Aperçu
 
-- 🪂 Vols biplace de 90€ à 120€
+- 🪂 Vols biplace de 100€ à 145€
 - ⛷️ Stages speed riding dès 115€
 - 🌬️ Formation mini-voile S.A.V.
 - ⭐ 5/5 Google (627+ avis)
