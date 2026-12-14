@@ -448,6 +448,7 @@ body {
 }
 .section-cloud .section-sub-highlight {
   display: inline-block;
+  max-width: none;
   background: var(--primary-gradient);
   color: #fff;
   font-weight: 800;
