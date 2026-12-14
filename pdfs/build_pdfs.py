@@ -1,12 +1,24 @@
 import base64
 import re
 from pathlib import Path
+import pymupdf
 from playwright.sync_api import sync_playwright
 
 BASE_DIR = Path(__file__).parent
 TEMPLATES_DIR = BASE_DIR / "templates"
 OUTPUT_DIR = BASE_DIR
 HEADER = (TEMPLATES_DIR / "header.html").read_text(encoding="utf-8")
+A4_VIEWPORT = {"width": 794, "height": 1123}
+PX_TO_PT = 0.75
+TEXT_FIELD_HEIGHT_PT = 13
+TEXT_SELECTOR = ".line, .form-field, .blank, .qty"
+CHECKBOX_SELECTOR = ".checkbox, .box"
+FIELD_BOXES_JS = """([textSelector, checkboxSelector]) =>
+  [...document.querySelectorAll(`${textSelector}, ${checkboxSelector}`)].map(element => {
+    const r = element.getBoundingClientRect();
+    const kind = element.matches(checkboxSelector) ? "checkbox" : "text";
+    return {kind, left: r.left, top: r.top + window.scrollY, right: r.right, bottom: r.bottom + window.scrollY};
+  })"""
 LOGO_URI = "data:image/png;base64," + base64.b64encode((TEMPLATES_DIR / "logo.png").read_bytes()).decode()
 
 TANDEM_PRICES = [
@@ -148,12 +160,12 @@ INSCRIPTION_FORMS = {
         "fr": {
             "subtitle": "Stage Speed Riding",
             "extra_option": '<div class="indent"><span class="box"></span>J\'OPTE POUR L\'OPTION FORMATION INDIVIDUELLE</div>',
-            "extra_field": '<div class="indent">NOMBRE DE DEMI-JOURNÉES : ____</div>',
+            "extra_field": '<div class="indent">NOMBRE DE DEMI-JOURNÉES : <span class="blank"></span></div>',
         },
         "en": {
             "subtitle": "Speed Riding Course",
             "extra_option": '<div class="indent"><span class="box"></span>I WOULD LIKE PRIVATE TUITION</div>',
-            "extra_field": '<div class="indent">NUMBER OF HALF-DAYS: ____</div>',
+            "extra_field": '<div class="indent">NUMBER OF HALF-DAYS: <span class="blank"></span></div>',
         },
     },
 }
@@ -226,26 +238,48 @@ def generate_inscription(form, lang):
     })
 
 
-def render_pdf(html_content, output_path):
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page()
-        page.set_content(html_content)
-        page.pdf(path=output_path, format="A4", print_background=True)
-        browser.close()
+def field_widget(box, index):
+    widget = pymupdf.Widget()
+    left, right, bottom = (box[key] * PX_TO_PT for key in ("left", "right", "bottom"))
+    if box["kind"] == "checkbox":
+        widget.field_type = pymupdf.PDF_WIDGET_TYPE_CHECKBOX
+        widget.rect = pymupdf.Rect(left, box["top"] * PX_TO_PT, right, bottom)
+    else:
+        widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+        widget.rect = pymupdf.Rect(left, bottom - TEXT_FIELD_HEIGHT_PT, right, bottom)
+        widget.text_fontsize = 9
+    widget.field_name = f"{box['kind']}_{index}"
+    widget.border_width = 0
+    return widget
+
+
+def render_pdf(page, html_content, output_path):
+    page.set_content(html_content)
+    boxes = page.evaluate(FIELD_BOXES_JS, [TEXT_SELECTOR, CHECKBOX_SELECTOR])
+    document = pymupdf.open(stream=page.pdf(format="A4", print_background=True), filetype="pdf")
+    if len(document) != 1:
+        raise ValueError(f"{output_path}: expected 1 page, got {len(document)}")
+    for index, box in enumerate(boxes):
+        document[0].add_widget(field_widget(box, index))
+    document.save(output_path)
 
 
 def main():
-    for lang, suffix in (("fr", ""), ("en", "-en")):
-        outputs = {
-            "bon-cadeau": generate_bon_cadeau(lang),
-            "inscription-stage": generate_inscription("inscription-stage", lang),
-            "inscription-speedriding": generate_inscription("inscription-speedriding", lang),
-        }
-        for name, html in outputs.items():
-            output = OUTPUT_DIR / f"{name}{suffix}.pdf"
-            render_pdf(html, str(output))
-            print(f"Generated: {output}")
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(viewport=A4_VIEWPORT)
+        page.emulate_media(media="print")
+        for lang, suffix in (("fr", ""), ("en", "-en")):
+            outputs = {
+                "bon-cadeau": generate_bon_cadeau(lang),
+                "inscription-stage": generate_inscription("inscription-stage", lang),
+                "inscription-speedriding": generate_inscription("inscription-speedriding", lang),
+            }
+            for name, html in outputs.items():
+                output = OUTPUT_DIR / f"{name}{suffix}.pdf"
+                render_pdf(page, html, str(output))
+                print(f"Generated: {output}")
+        browser.close()
 
 
 if __name__ == "__main__":

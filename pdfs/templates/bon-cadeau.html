@@ -123,6 +123,16 @@ body {
   white-space: nowrap;
   font-size: 8.5pt;
 }
+.qty {
+  display: inline-block;
+  width: 40px;
+  height: 1em;
+  border-bottom: 1px dotted #333;
+  vertical-align: bottom;
+}
+.total-qty {
+  width: 90px;
+}
 .price-quantity {
   font-size: 7pt;
   font-style: italic;
@@ -185,7 +195,7 @@ body {
     {{instructions_text}}<br><br>
     <label class="checkbox"></label>{{email_delivery_option}}<br>
     <div style="margin-left: 20px; margin-top: 4px; font-size: 8pt;">
-      {{email_label}} <span style="border-bottom: 1px solid #333; display: inline-block; width: 280px;"></span>
+      {{email_label}} <span class="form-field" style="width: 280px;"></span>
     </div>
     <br>
     <label class="checkbox"></label>{{post_delivery_option}}<br>
@@ -240,13 +250,13 @@ body {
             <div class="price-line">
               <label class="checkbox price-checkbox"></label>
               <span class="price-label">{{label}}</span>
-              <span class="price-dots-price">.........  x {{price}} €</span>
+              <span class="price-dots-price"><span class="qty"></span> x {{price}} €</span>
             </div>
             <div class="price-quantity">{{quantity_label}}</div>
           </div>
         {{/tandem_prices}}
       </div>
-      <div class="total-line">{{total_label}} ................... €</div>
+      <div class="total-line">{{total_label}} <span class="qty total-qty"></span> €</div>
     </div>
   </div>
 
@@ -263,7 +273,7 @@ body {
             <div class="price-line">
               <label class="checkbox price-checkbox"></label>
               <span class="price-label">{{group_label}}</span>
-              <span class="price-dots-price">.........  x {{group_price}} €</span>
+              <span class="price-dots-price"><span class="qty"></span> x {{group_price}} €</span>
             </div>
             <div class="price-quantity">{{quantity_label}}</div>
           </div>
@@ -271,14 +281,14 @@ body {
             <div class="price-line">
               <label class="checkbox price-checkbox"></label>
               <span class="price-label">{{individual_label}}</span>
-              <span class="price-dots-price">.........  x {{individual_price}} €</span>
+              <span class="price-dots-price"><span class="qty"></span> x {{individual_price}} €</span>
             </div>
             <div class="price-quantity">{{quantity_label}}</div>
           </div>
         {{/speedriding_prices}}
       </div>
       <div class="footnote">{{footnote_text}}</div>
-      <div class="total-line">{{total_label}} ................... €</div>
+      <div class="total-line">{{total_label}} <span class="qty total-qty"></span> €</div>
     </div>
   </div>
 </div>

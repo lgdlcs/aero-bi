@@ -67,6 +67,16 @@ h1 {
   vertical-align: middle;
   margin-right: 8px;
 }
+.blank {
+  display: inline-block;
+  width: 40px;
+  height: 1em;
+  border-bottom: 1px solid #555;
+  vertical-align: bottom;
+}
+.blank.date {
+  width: 100px;
+}
 .gap {
   margin-left: 30px;
 }
@@ -102,9 +112,9 @@ h1 {
 <div class="row"><span class="label">{{weight_label}}</span><span class="line"></span></div>
 
 {{extra_option}}
-<div class="indent">{{period_label}} <i>{{from_label}}</i> ____ / ____ / ____ <span class="gap"></span><i>{{to_label}}</i> ____ / ____ / ____</div>
+<div class="indent">{{period_label}} <i>{{from_label}}</i> <span class="blank date"></span> <span class="gap"></span><i>{{to_label}}</i> <span class="blank date"></span></div>
 {{extra_field}}
-<div class="indent">{{date_label}} ____ / ____ / ____ <span class="gap"></span>{{signature_label}}</div>
+<div class="indent">{{date_label}} <span class="blank date"></span> <span class="gap"></span>{{signature_label}}</div>
 
 <div class="info-box">
   <p>{{form_instructions_title}}</p>

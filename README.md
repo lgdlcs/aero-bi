@@ -29,7 +29,7 @@ script.js     → Nav, tabs, parallax curseur parapentes
 ## Régénérer les PDF
 
 ```bash
-python -m pip install playwright
+python -m pip install playwright pymupdf
 python -m playwright install chromium
 python pdfs/build_pdfs.py
 ```
