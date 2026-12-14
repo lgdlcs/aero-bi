@@ -458,70 +458,16 @@ body {
   box-shadow: 0 6px 20px rgba(232, 101, 10, 0.35);
 }
 .price-card.featured .price-badge { left: auto; right: 24px; }
-.xl-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  pointer-events: none;
-}
-.xl-price-chip {
+.xl-tag {
+  display: inline-block;
+  margin-top: 10px;
   background: var(--primary-gradient);
   color: #fff;
-  font-size: 1.2rem;
-  font-weight: 800;
-  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 12px;
   border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(232, 101, 10, 0.4);
-  align-self: flex-start;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.xl-price-chip .xl-badge {
-  font-size: 1.5rem;
-  letter-spacing: 1px;
-}
-.xl-price-chip .xl-price {
-  font-size: 1rem;
-  font-weight: 700;
-}
-.xl-label-band {
-  background: rgba(0, 0, 0, 0.9);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 6px;
-  align-self: flex-start;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  position: relative;
-  overflow: hidden;
-}
-.xl-label-band::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  animation: xl-shine 3s infinite;
-}
-@keyframes xl-shine {
-  0%, 100% { left: -100%; }
-  50% { left: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .xl-label-band::before {
-    animation: none;
-  }
+  box-shadow: 0 4px 12px rgba(232, 101, 10, 0.3);
 }
 .price-header { margin-bottom: 20px; }
 .price-header h3 {
@@ -1080,7 +1026,7 @@ body {
 
 /* ============ PRICE CARD IMAGE ============ */
 .price-card-img {
-  position: relative; width: 100%; height: 140px; overflow: hidden; border-radius: 10px 10px 0 0;
+  width: 100%; height: 140px; overflow: hidden; border-radius: 10px 10px 0 0;
   margin: -20px -20px 16px -20px; width: calc(100% + 40px);
 }
 .price-card-img img {
