@@ -26,9 +26,22 @@ style.css     → Styles complets, palette sky/clouds
 script.js     → Nav, tabs, parallax curseur parapentes
 ```
 
+## Régénérer les PDF
+
+```bash
+python -m pip install playwright pymupdf
+python -m playwright install chromium
+python pdfs/build_pdfs.py
+```
+
+Produit 6 PDF (versions française et anglaise) :
+- `bon-cadeau.pdf` / `bon-cadeau-en.pdf`
+- `inscription-stage.pdf` / `inscription-stage-en.pdf`
+- `inscription-speedriding.pdf` / `inscription-speedriding-en.pdf`
+
 ## Aperçu
 
-- 🪂 Vols biplace de 90€ à 120€
+- 🪂 Vols biplace de 100€ à 145€
 - ⛷️ Stages speed riding dès 115€
 - 🌬️ Formation mini-voile S.A.V.
 - ⭐ 5/5 Google (627+ avis)

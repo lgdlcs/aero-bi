@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.3;
+  padding: 25px 35px;
+}
+h1 {
+  font-size: 16pt;
+  font-weight: bold;
+  border-top: 1px solid #999;
+  border-bottom: 1px solid #999;
+  padding: 10px 0;
+  margin: 25px 0 20px;
+}
+.subtitle {
+  color: #ff8c00;
+  font-size: 18pt;
+  font-weight: bold;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.subtitle .choice {
+  color: #222;
+  font-size: 13pt;
+}
+.row {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+.label {
+  width: 120px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 9pt;
+  font-weight: bold;
+  padding-right: 8px;
+}
+.line {
+  flex: 1;
+  max-width: 460px;
+  border-bottom: 1px solid #555;
+  height: 1em;
+}
+.indent {
+  margin-left: 128px;
+  font-size: 10pt;
+  margin-bottom: 18px;
+}
+.box {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #333;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.blank {
+  display: inline-block;
+  width: 40px;
+  height: 1em;
+  border-bottom: 1px solid #555;
+  vertical-align: bottom;
+}
+.blank.date {
+  width: 100px;
+}
+.gap {
+  margin-left: 30px;
+}
+.info-box {
+  border: 2px solid #222;
+  padding: 18px 20px;
+  margin: 40px 20px 0;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+.info-box p {
+  margin-bottom: 14px;
+}
+.info-box p:last-child {
+  margin-bottom: 0;
+}
+</style>
+</head>
+<body>
+{{header}}
+
+<h1>{{title}}</h1>
+<div class="subtitle">{{subtitle}}</div>
+
+<div class="row"><span class="label">{{name_label}}</span><span class="line"></span></div>
+<div class="row"><span class="label">{{firstname_label}}</span><span class="line"></span></div>
+<div class="row"><span class="label">{{gender_label}}</span><span><span class="box"></span>{{male_label}}<span class="gap"></span><span class="box"></span>{{female_label}}</span></div>
+<div class="row"><span class="label">{{address_label}}</span><span class="line"></span></div>
+<div class="row"><span class="label">{{postal_code_label}}</span><span class="line"></span></div>
+<div class="row"><span class="label">{{city_label}}</span><span class="line"></span></div>
+<div class="row"><span class="label">{{email_label}}</span><span class="line"></span></div>
+<div class="row"><span class="label">{{phone_label}}</span><span class="line"></span></div>
+<div class="row"><span class="label">{{weight_label}}</span><span class="line"></span></div>
+
+{{extra_option}}
+<div class="indent">{{period_label}} <i>{{from_label}}</i> <span class="blank date"></span> <span class="gap"></span><i>{{to_label}}</i> <span class="blank date"></span></div>
+{{extra_field}}
+<div class="indent">{{date_label}} <span class="blank date"></span> <span class="gap"></span>{{signature_label}}</div>
+
+<div class="info-box">
+  <p>{{form_instructions_title}}</p>
+  <p>{{form_instructions}}</p>
+  <p>{{deposit_instructions}}</p>
+  <p><span class="box"></span>{{bank_transfer_option}}</p>
+  <p><span class="box"></span>{{cheque_option}}</p>
+</div>
+</body>
+</html>
