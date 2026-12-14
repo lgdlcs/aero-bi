@@ -20,11 +20,11 @@ TANDEM_PRICES = [
 ]
 
 SPEEDRIDING_PRICES = [
-    {"sessions_fr": "1 SÉANCE *", "sessions_en": "1 SESSION *", "group": 115, "individual": 240},
-    {"sessions_fr": "2 SÉANCES *", "sessions_en": "2 SESSIONS *", "group": 210, "individual": 480},
-    {"sessions_fr": "3 SÉANCES *", "sessions_en": "3 SESSIONS *", "group": 290, "individual": 720},
-    {"sessions_fr": "4 SÉANCES *", "sessions_en": "4 SESSIONS *", "group": 360, "individual": 960},
-    {"sessions_fr": "5 SÉANCES *", "sessions_en": "5 SESSIONS *", "group": 420, "individual": 1200},
+    {"sessions_fr": "1 séance *", "sessions_en": "1 session *", "group": 115, "individual": 240},
+    {"sessions_fr": "2 séances *", "sessions_en": "2 sessions *", "group": 210, "individual": 480},
+    {"sessions_fr": "3 séances *", "sessions_en": "3 sessions *", "group": 290, "individual": 720},
+    {"sessions_fr": "4 séances *", "sessions_en": "4 sessions *", "group": 360, "individual": 960},
+    {"sessions_fr": "5 séances *", "sessions_en": "5 sessions *", "group": 420, "individual": 1200},
 ]
 
 STRINGS = {
@@ -46,8 +46,8 @@ STRINGS = {
             "speedriding_title": "SPEED RIDING",
             "check_boxes_text": "(Cochez la ou les cases correspondantes et la quantité désirée)",
             "total_label": "TOTAL",
-            "group_label": "en groupe",
-            "individual_label": "en individuel",
+            "group_label": "En groupe",
+            "individual_label": "En individuel",
             "quantity_label": "(Quantité)",
             "footnote_text": "* Une séance correspond à une demi-journée, le matin ou l'après-midi",
             "xl_line1": "FORMULE XL",
@@ -96,8 +96,8 @@ STRINGS = {
             "speedriding_title": "SPEED RIDING",
             "check_boxes_text": "(Check the corresponding box(es) and desired quantity)",
             "total_label": "TOTAL",
-            "group_label": "group",
-            "individual_label": "individual",
+            "group_label": "Group",
+            "individual_label": "Individual",
             "quantity_label": "(Quantity)",
             "footnote_text": "* One session corresponds to a half-day, morning or afternoon",
             "xl_line1": "XL PACKAGE",
