@@ -1,4 +1,4 @@
-import os
+import base64
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright
 BASE_DIR = Path(__file__).parent
 TEMPLATES_DIR = BASE_DIR / "templates"
 OUTPUT_DIR = BASE_DIR
-LOGO_URI = (TEMPLATES_DIR / "logo.png").absolute().as_uri()
+HEADER = (TEMPLATES_DIR / "header.html").read_text(encoding="utf-8")
+LOGO_URI = "data:image/png;base64," + base64.b64encode((TEMPLATES_DIR / "logo.png").read_bytes()).decode()
 
 TANDEM_PRICES = [
     {"label_fr": "Formule Classique (enfant)", "label_en": "Classic (child)", "price": 100},
@@ -52,9 +53,8 @@ STRINGS = {
             "xl_line1": "FORMULE XL",
             "xl_line2": "REPORTAGE PHOTO + VIDÉO OFFERT",
         },
-        "inscription_stage": {
+        "inscription": {
             "title": "Formulaire d'inscription",
-            "subtitle": "Stage :",
             "name_label": "NOM :",
             "firstname_label": "PRÉNOM :",
             "gender_label": "SEXE :",
@@ -66,9 +66,6 @@ STRINGS = {
             "email_label": "E-MAIL :",
             "phone_label": "PORTABLE :",
             "weight_label": "POIDS :",
-            "stage_label": "Stage :",
-            "paragliding_label": "Parapente",
-            "minivoile_label": "Mini voile",
             "period_label": "PÉRIODE CHOISIE :",
             "from_label": "du",
             "to_label": "au",
@@ -78,34 +75,7 @@ STRINGS = {
             "form_instructions": "par mail à : aero-bi@hotmail.fr<br>ou<br>par courrier à : Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux",
             "deposit_instructions": "Pour valider votre inscription 50 euros d'arrhes vous sont demandés.",
             "bank_transfer_option": "je paye les arrhes par virement, j'attends donc votre RIB.",
-            "cheque_option": "je vous envoie un chèque de 50 euros, à l'ordre de AERO-BI<br>       à l'adresse suivante : Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux.",
-        },
-        "inscription_speedriding": {
-            "title": "Formulaire d'inscription",
-            "subtitle": "Stage Speed Riding",
-            "name_label": "NOM :",
-            "firstname_label": "PRÉNOM :",
-            "gender_label": "SEXE :",
-            "male_label": "MASCULIN",
-            "female_label": "FÉMININ",
-            "address_label": "ADRESSE :",
-            "postal_code_label": "CODE POSTAL :",
-            "city_label": "VILLE :",
-            "email_label": "E-MAIL :",
-            "phone_label": "PORTABLE :",
-            "weight_label": "POIDS :",
-            "individual_training_option": "J'OPTE POUR L'OPTION FORMATION INDIVIDUELLE",
-            "period_label": "PÉRIODE CHOISIE :",
-            "from_label": "du",
-            "to_label": "au",
-            "halfdays_label": "NOMBRE DE DEMIES JOURNÉES :",
-            "date_label": "DATE :",
-            "signature_label": "SIGNATURE :",
-            "form_instructions_title": "Formulaire à renvoyer rempli,",
-            "form_instructions": "par mail à : aero-bi@hotmail.fr<br>ou<br>par courrier à : Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux",
-            "deposit_instructions": "Pour valider votre inscription 50 euros d'arrhes vous sont demandés.",
-            "bank_transfer_option": "je paye les arrhes par virement, j'attends donc votre RIB.",
-            "cheque_option": "je vous envoie un chèque de 50 euros, à l'ordre de AERO-BI<br>       à l'adresse suivante : Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux.",
+            "cheque_option": "je vous envoie un chèque de 50 euros, à l'ordre de AERO-BI, à l'adresse suivante : Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux.",
         },
     },
     "en": {
@@ -118,9 +88,9 @@ STRINGS = {
             "post_delivery_option": "I want to receive the voucher by post at my address:",
             "beneficiary_title": "GIFT VOUCHER RECIPIENT",
             "beneficiary_note": "! This name will be written on the gift voucher",
-            "name_label": "SURNAME / FIRST NAME :",
+            "name_label": "SURNAME / FIRST NAME:",
             "address_label": "ADDRESS:",
-            "postal_code_label": "POSTAL CODE:",
+            "postal_code_label": "POSTCODE:",
             "city_label": "CITY:",
             "tandem_title": "TANDEM PARAGLIDING FLIGHT",
             "speedriding_title": "SPEED RIDING",
@@ -133,60 +103,57 @@ STRINGS = {
             "xl_line1": "XL PACKAGE",
             "xl_line2": "FREE PHOTO + VIDEO SHOOT",
         },
-        "inscription_stage": {
-            "title": "Booking Form",
-            "subtitle": "Course:",
+        "inscription": {
+            "title": "Registration form",
             "name_label": "SURNAME:",
             "firstname_label": "FIRST NAME:",
             "gender_label": "GENDER:",
             "male_label": "MALE",
             "female_label": "FEMALE",
             "address_label": "ADDRESS:",
-            "postal_code_label": "POSTAL CODE:",
+            "postal_code_label": "POSTCODE:",
             "city_label": "CITY:",
             "email_label": "EMAIL:",
             "phone_label": "MOBILE:",
             "weight_label": "WEIGHT:",
-            "stage_label": "Course:",
-            "paragliding_label": "Paragliding",
-            "minivoile_label": "Mini-wing",
-            "period_label": "CHOSEN PERIOD:",
+            "period_label": "CHOSEN DATES:",
             "from_label": "from",
             "to_label": "to",
             "date_label": "DATE:",
             "signature_label": "SIGNATURE:",
-            "form_instructions_title": "Return this completed form,",
-            "form_instructions": "by email to: aero-bi@hotmail.fr<br>or<br>by post to: Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux",
-            "deposit_instructions": "A deposit of 50 euros is required to confirm your booking.",
+            "form_instructions_title": "Please return this completed form",
+            "form_instructions": "by email to: aero-bi@hotmail.fr<br>or<br>by post to: Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux, France",
+            "deposit_instructions": "A 50 euro deposit is required to confirm your booking.",
             "bank_transfer_option": "I will pay the deposit by bank transfer, please send me your bank details.",
-            "cheque_option": "I am sending a cheque for 50 euros, payable to AERO-BI<br>       to the following address: Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux.",
+            "cheque_option": "I am sending a 50 euro cheque payable to AERO-BI to: Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux, France.",
         },
-        "inscription_speedriding": {
-            "title": "Booking Form",
+    },
+}
+
+
+INSCRIPTION_FORMS = {
+    "inscription-stage": {
+        "fr": {
+            "subtitle": 'Stage : <span class="choice"><span class="box"></span>Parapente</span><span class="choice"><span class="box"></span>Mini voile</span>',
+            "extra_option": "",
+            "extra_field": "",
+        },
+        "en": {
+            "subtitle": 'Course: <span class="choice"><span class="box"></span>Paragliding</span><span class="choice"><span class="box"></span>Mini-wing</span>',
+            "extra_option": "",
+            "extra_field": "",
+        },
+    },
+    "inscription-speedriding": {
+        "fr": {
+            "subtitle": "Stage Speed Riding",
+            "extra_option": '<div class="indent"><span class="box"></span>J\'OPTE POUR L\'OPTION FORMATION INDIVIDUELLE</div>',
+            "extra_field": '<div class="indent">NOMBRE DE DEMI-JOURNÉES : ____</div>',
+        },
+        "en": {
             "subtitle": "Speed Riding Course",
-            "name_label": "SURNAME:",
-            "firstname_label": "FIRST NAME:",
-            "gender_label": "GENDER:",
-            "male_label": "MALE",
-            "female_label": "FEMALE",
-            "address_label": "ADDRESS:",
-            "postal_code_label": "POSTAL CODE:",
-            "city_label": "CITY:",
-            "email_label": "EMAIL:",
-            "phone_label": "MOBILE:",
-            "weight_label": "WEIGHT:",
-            "individual_training_option": "I OPT FOR INDIVIDUAL TRAINING",
-            "period_label": "CHOSEN PERIOD:",
-            "from_label": "from",
-            "to_label": "to",
-            "halfdays_label": "NUMBER OF HALF-DAYS:",
-            "date_label": "DATE:",
-            "signature_label": "SIGNATURE:",
-            "form_instructions_title": "Return this completed form,",
-            "form_instructions": "by email to: aero-bi@hotmail.fr<br>or<br>by post to: Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux",
-            "deposit_instructions": "A deposit of 50 euros is required to confirm your booking.",
-            "bank_transfer_option": "I will pay the deposit by bank transfer, please send me your bank details.",
-            "cheque_option": "I am sending a cheque for 50 euros, payable to AERO-BI<br>       to the following address: Pascal Leclerc, 64 chemin des plaines, 74430 Seytroux.",
+            "extra_option": '<div class="indent"><span class="box"></span>I WOULD LIKE PRIVATE TUITION</div>',
+            "extra_field": '<div class="indent">NUMBER OF HALF-DAYS: ____</div>',
         },
     },
 }
@@ -241,42 +208,24 @@ def generate_bon_cadeau(lang):
         })
 
     context = {
-        "logo_uri": LOGO_URI,
+        "header": HEADER,
         **strings,
         "tandem_prices": tandem_prices,
         "speedriding_prices": speedriding_prices,
         "quantity_label": strings["quantity_label"],
     }
 
-    return simple_render(template, context)
+    return simple_render(simple_render(template, context), {"logo_uri": LOGO_URI})
 
 
-def generate_inscription_stage(lang):
-    template_path = TEMPLATES_DIR / "inscription-stage.html"
-    with open(template_path, "r", encoding="utf-8") as f:
-        template = f.read()
-
-    strings = STRINGS[lang]["inscription_stage"]
+def generate_inscription(form, lang):
+    template = (TEMPLATES_DIR / "inscription.html").read_text(encoding="utf-8")
     context = {
-        "logo_uri": LOGO_URI,
-        **strings,
+        "header": HEADER,
+        **STRINGS[lang]["inscription"],
+        **INSCRIPTION_FORMS[form][lang],
     }
-
-    return simple_render(template, context)
-
-
-def generate_inscription_speedriding(lang):
-    template_path = TEMPLATES_DIR / "inscription-speedriding.html"
-    with open(template_path, "r", encoding="utf-8") as f:
-        template = f.read()
-
-    strings = STRINGS[lang]["inscription_speedriding"]
-    context = {
-        "logo_uri": LOGO_URI,
-        **strings,
-    }
-
-    return simple_render(template, context)
+    return simple_render(simple_render(template, context), {"logo_uri": LOGO_URI})
 
 
 def render_pdf(html_content, output_path):
@@ -289,22 +238,16 @@ def render_pdf(html_content, output_path):
 
 
 def main():
-    pdfs = [
-        ("bon-cadeau", generate_bon_cadeau, "bon-cadeau.pdf", "bon-cadeau-en.pdf"),
-        ("inscription-stage", generate_inscription_stage, "inscription-stage.pdf", "inscription-stage-en.pdf"),
-        ("inscription-speedriding", generate_inscription_speedriding, "inscription-speedriding.pdf", "inscription-speedriding-en.pdf"),
-    ]
-
-    for name, generator, fr_filename, en_filename in pdfs:
-        html_fr = generator("fr")
-        output_fr = OUTPUT_DIR / fr_filename
-        render_pdf(html_fr, str(output_fr))
-        print(f"Generated: {output_fr}")
-
-        html_en = generator("en")
-        output_en = OUTPUT_DIR / en_filename
-        render_pdf(html_en, str(output_en))
-        print(f"Generated: {output_en}")
+    for lang, suffix in (("fr", ""), ("en", "-en")):
+        outputs = {
+            "bon-cadeau": generate_bon_cadeau(lang),
+            "inscription-stage": generate_inscription("inscription-stage", lang),
+            "inscription-speedriding": generate_inscription("inscription-speedriding", lang),
+        }
+        for name, html in outputs.items():
+            output = OUTPUT_DIR / f"{name}{suffix}.pdf"
+            render_pdf(html, str(output))
+            print(f"Generated: {output}")
 
 
 if __name__ == "__main__":
