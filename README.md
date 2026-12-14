@@ -26,13 +26,14 @@ style.css     → Styles complets, palette sky/clouds
 script.js     → Nav, tabs, parallax curseur parapentes
 ```
 
-## Regenerate PDFs
+## Régénérer les PDF
 
 ```bash
+python -m pip install playwright
 python -P pdfs/build_pdfs.py
 ```
 
-Generates 6 PDFs (French + English versions):
+Produit 6 PDF (versions française et anglaise) :
 - `bon-cadeau.pdf` / `bon-cadeau-en.pdf`
 - `inscription-stage.pdf` / `inscription-stage-en.pdf`
 - `inscription-speedriding.pdf` / `inscription-speedriding-en.pdf`
