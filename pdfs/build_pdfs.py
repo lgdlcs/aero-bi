@@ -182,11 +182,16 @@ def simple_render(template, context):
     return result
 
 
-def generate_bon_cadeau(lang):
-    template_path = TEMPLATES_DIR / "bon-cadeau.html"
-    with open(template_path, "r", encoding="utf-8") as f:
-        template = f.read()
+def render_template(name, context):
+    template = (TEMPLATES_DIR / name).read_text(encoding="utf-8")
+    html = simple_render(simple_render(template, {"header": HEADER, **context}), {"logo_uri": LOGO_URI})
+    leftover = re.findall(r"\{\{[^}]*\}\}", html)
+    if leftover:
+        raise ValueError(f"{name}: unfilled placeholders {sorted(set(leftover))}")
+    return html
 
+
+def generate_bon_cadeau(lang):
     strings = STRINGS[lang]["bon_cadeau"]
 
     tandem_prices = []
@@ -207,25 +212,18 @@ def generate_bon_cadeau(lang):
             "quantity_label": strings["quantity_label"],
         })
 
-    context = {
-        "header": HEADER,
+    return render_template("bon-cadeau.html", {
         **strings,
         "tandem_prices": tandem_prices,
         "speedriding_prices": speedriding_prices,
-        "quantity_label": strings["quantity_label"],
-    }
-
-    return simple_render(simple_render(template, context), {"logo_uri": LOGO_URI})
+    })
 
 
 def generate_inscription(form, lang):
-    template = (TEMPLATES_DIR / "inscription.html").read_text(encoding="utf-8")
-    context = {
-        "header": HEADER,
+    return render_template("inscription.html", {
         **STRINGS[lang]["inscription"],
         **INSCRIPTION_FORMS[form][lang],
-    }
-    return simple_render(simple_render(template, context), {"logo_uri": LOGO_URI})
+    })
 
 
 def render_pdf(html_content, output_path):
