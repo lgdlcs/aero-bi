@@ -456,6 +456,7 @@ body {
   padding: 12px 22px;
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(232, 101, 10, 0.35);
+  margin-bottom: 16px;
 }
 .xl-tag {
   display: inline-block;
@@ -506,6 +507,7 @@ body {
 /* ============ STAGE CARDS (dark bg) ============ */
 .stage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 32px; }
 .stage-card {
+  display: flex; flex-direction: column;
   background: rgba(255,255,255,0.03);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-lg); padding: 28px 24px;
@@ -532,7 +534,7 @@ body {
 
 /* ============ STAGE BUTTONS & DETAILS ============ */
 .stage-buttons {
-  display: flex; gap: 12px; margin-top: 16px;
+  display: flex; gap: 12px; margin-top: auto; padding-top: 16px;
 }
 .stage-buttons .btn {
   flex: 1; text-align: center;
