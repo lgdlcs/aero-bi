@@ -456,6 +456,7 @@ body {
   padding: 12px 22px;
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(232, 101, 10, 0.35);
+  margin-bottom: 16px;
 }
 .xl-tag {
   display: inline-block;
